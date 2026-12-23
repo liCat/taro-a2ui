@@ -3,6 +3,6 @@ module.exports = {
   defineConstants: {},
   mini: {},
   h5: {
-    esnextModules: ['@licat/taro-app-a2ui']
+    esnextModules: ['@keliyxyz/taro-app-a2ui']
   }
 }

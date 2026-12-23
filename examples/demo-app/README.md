@@ -1,6 +1,6 @@
-# @licat/taro-app-a2ui Demo（Taro 3.6.37 · React · Webpack 5）
+# @keliyxyz/taro-app-a2ui Demo（Taro 3.6.37 · React · Webpack 5）
 
-这是 `@licat/taro-app-a2ui` 的完整离线 Showcase：同一组 A2UI v1.0 消息驱动三套主题、场景体验、组件画廊与带校验的预约表单，并使用 `src/demo/mock-agent.mjs` 演示 `action → mock Agent → updateDataModel → 界面回写` 的闭环。
+这是 `@keliyxyz/taro-app-a2ui` 的完整离线 Showcase：同一组 A2UI v1.0 消息驱动三套主题、场景体验、组件画廊与带校验的预约表单，并使用 `src/demo/mock-agent.mjs` 演示 `action → mock Agent → updateDataModel → 界面回写` 的闭环。
 
 ## 快速开始
 
@@ -30,7 +30,7 @@ npm run build:weapp
 npm run type-check
 ```
 
-> 依赖 `@licat/taro-app-a2ui` 指向 `vendor/licat-taro-app-a2ui-0.1.0.tgz`。如果修改了根目录组件库源码，请在根目录执行 `npm run demo:sync`（或在根目录重新 `npm run demo:build:h5`），不要只在本目录直接 `npm install`——npm 可能按旧 lockfile 的 integrity 复用缓存里的旧 tarball。原因见根目录 `docs/architecture.md` 第 5 节。
+> 依赖 `@keliyxyz/taro-app-a2ui` 指向 `vendor/keliyxyz-taro-app-a2ui-0.1.0.tgz`。如果修改了根目录组件库源码，请在根目录执行 `npm run demo:sync`（或在根目录重新 `npm run demo:build:h5`），不要只在本目录直接 `npm install`——npm 可能按旧 lockfile 的 integrity 复用缓存里的旧 tarball。原因见根目录 `docs/architecture.md` 第 5 节。
 
 ## 环境注意事项
 

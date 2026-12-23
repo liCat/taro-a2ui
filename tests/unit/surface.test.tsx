@@ -105,10 +105,10 @@ describe('i18n 与未知组件降级', () => {
       })
     })
     await waitFor(() => expect(screen.getByText('Unsupported component: FancyWidget')).toBeTruthy())
-    expect(screen.getByText('This A2UI component is not implemented by @licat/taro-app-a2ui yet.')).toBeTruthy()
+    expect(screen.getByText('This A2UI component is not implemented by @keliyxyz/taro-app-a2ui yet.')).toBeTruthy()
   })
 
-  it('默认中文文案已切换为 @licat/taro-app-a2ui 包名', async () => {
+  it('默认中文文案已切换为 @keliyxyz/taro-app-a2ui 包名', async () => {
     const session = createA2uiSession()
     render(<A2uiSurface session={session} surfaceId='s' />)
     act(() => {
@@ -118,7 +118,7 @@ describe('i18n 与未知组件降级', () => {
       })
     })
     await waitFor(() => expect(screen.getByText('不支持的组件：MysteryBox')).toBeTruthy())
-    expect(screen.getByText('该 A2UI 组件尚未在 @licat/taro-app-a2ui 中实现。')).toBeTruthy()
+    expect(screen.getByText('该 A2UI 组件尚未在 @keliyxyz/taro-app-a2ui 中实现。')).toBeTruthy()
   })
 })
 

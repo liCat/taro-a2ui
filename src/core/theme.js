@@ -1,5 +1,5 @@
 /**
- * Theme tokens for @licat/taro-app-a2ui. Adapted from @licat/uni-app-a2ui (MIT).
+ * Theme tokens for @keliyxyz/taro-app-a2ui. Adapted from @licat/uni-app-a2ui (MIT).
  *
  * Every visual value used by the component library is derived from these tokens.
  * Hosts pass a partial theme to <A2uiSurface theme={...}> / <A2uiRenderer>

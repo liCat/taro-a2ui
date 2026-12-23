@@ -1,5 +1,5 @@
 /**
- * Built-in UI copy for @licat/taro-app-a2ui components.
+ * Built-in UI copy for @keliyxyz/taro-app-a2ui components.
  * Components never hard-code user-facing strings; a2ui-surface provides the
  * dictionary derived from session.locale (zh-CN default, en-US supported).
  */
@@ -10,7 +10,7 @@ const ZH_CN = {
   surfaceEmptyTitle: '正在等待界面数据',
   surfaceEmptyDescription: '通过 A2UI createSurface 与 updateComponents 消息填充',
   unsupportedComponentTitle: '不支持的组件：',
-  unsupportedComponentDescription: '该 A2UI 组件尚未在 @licat/taro-app-a2ui 中实现。',
+  unsupportedComponentDescription: '该 A2UI 组件尚未在 @keliyxyz/taro-app-a2ui 中实现。',
   checkboxAria: '复选框',
   textFieldDefaultError: '请检查输入内容',
   textFieldAria: '文本输入',
@@ -43,7 +43,7 @@ const EN_US = {
   surfaceEmptyTitle: 'Waiting for UI data',
   surfaceEmptyDescription: 'Populate it with A2UI createSurface and updateComponents messages',
   unsupportedComponentTitle: 'Unsupported component: ',
-  unsupportedComponentDescription: 'This A2UI component is not implemented by @licat/taro-app-a2ui yet.',
+  unsupportedComponentDescription: 'This A2UI component is not implemented by @keliyxyz/taro-app-a2ui yet.',
   checkboxAria: 'Checkbox',
   textFieldDefaultError: 'Please check the input',
   textFieldAria: 'Text input',
