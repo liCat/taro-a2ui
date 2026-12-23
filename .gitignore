@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.e2e/
+.wechat/
+*.tgz
+!examples/demo-app/vendor/taro-app-a2ui-0.1.0.tgz
+.DS_Store
+examples/demo-app/dist/
+examples/demo-app/.swc/
+examples/demo-app/project.private.config.json

@@ -1,0 +1,227 @@
+{
+  "generatedAt": "2026-12-23T03:43:37.156Z",
+  "runtime": "微信开发者工具 2.02.2612010 Stable · 模拟器 iPhone 12/13 Pro (390×753)",
+  "baseLibrary": "3.18.2",
+  "driver": "miniprogram-automator 0.13.0 + 真实 WXML/AppService 事件 + CUA 真实窗口指针（Modal 内部）",
+  "ok": true,
+  "passed": 40,
+  "checks": [
+    {
+      "name": "页面重新加载为 pages/index/index",
+      "ok": true,
+      "detail": "pages/index/index"
+    },
+    {
+      "name": "AppService 中 Demo 会话可用，运行环境为真实微信模拟器",
+      "ok": true
+    },
+    {
+      "name": "真实小程序 Surface 渲染：CSS 变量 primary/background 与主题一致",
+      "ok": true,
+      "detail": "#2563eb / #f3f6fb"
+    },
+    {
+      "name": "运行时主题变量由 Taro.pxTransform 解析为 390 视口 px（28 设计 px → 14px）",
+      "ok": true,
+      "detail": "font-md=14px, control-md=45px, shadow=0 8px 22px rgba(15, 23, 42, 0.07)"
+    },
+    {
+      "name": "首屏数据绑定文本正常（问候、目的地、指标）",
+      "ok": true
+    },
+    {
+      "name": "模板 List 渲染 3 张目的地 Card，全套卡片/图标节点存在",
+      "ok": true,
+      "detail": "cards=12, icons=11"
+    },
+    {
+      "name": "CSS mask + SVG data URI 图标样式进入真实 WXML",
+      "ok": true
+    },
+    {
+      "name": "Card 实际布局尺寸随 390 视口缩放（约 358px 宽）并呈现主题表面色",
+      "ok": true,
+      "detail": "width=358, height=83.09375, bg=rgb(255, 255, 255)"
+    },
+    {
+      "name": "松石青：原生点击主题卡后 session 数据与 Surface Token 同步",
+      "ok": true
+    },
+    {
+      "name": "曜石黑：深色主题同步到真实卡片渲染（表面色 #121c30）与文字 Token",
+      "ok": true,
+      "detail": "rgb(18, 28, 48)"
+    },
+    {
+      "name": "圆角三档覆盖（紧凑 < 标准 < 圆润）实时改变 Surface Token",
+      "ok": true,
+      "detail": "10 / 14 / 18 px"
+    },
+    {
+      "name": "Tabs 原生点击切换：场景隐藏、画廊显示、表单隐藏",
+      "ok": true
+    },
+    {
+      "name": "画廊渲染 Markdown 排版、图标体系、场景图片、输入与按钮卡片",
+      "ok": true
+    },
+    {
+      "name": "画廊引用块/代码块/图片正常渲染（真实节点）",
+      "ok": true
+    },
+    {
+      "name": "TextField 输入事件写回 /profile/name，WXML value 属性同步为 Nova",
+      "ok": true
+    },
+    {
+      "name": "ChoicePicker 初始展示 4 个可筛选 tags",
+      "ok": true
+    },
+    {
+      "name": "ChoicePicker 筛选：输入“智能”只保留「智能体」一项",
+      "ok": true
+    },
+    {
+      "name": "ChoicePicker 多选：保留 design、加入 agent，选中态渲染在 WXML",
+      "ok": true,
+      "detail": "[\"界面设计\",\"智能体\"]"
+    },
+    {
+      "name": "Slider change 事件写回 /profile/budget=3000，slider 的 value 与数值标签同步",
+      "ok": true,
+      "detail": "slider value=3000"
+    },
+    {
+      "name": "CheckBox 点击写回 /profile/agree=false，勾选标记从 WXML 消失",
+      "ok": true
+    },
+    {
+      "name": "Button action 出站 → mock Agent → updateDataModel 回写 /notify/message",
+      "ok": true
+    },
+    {
+      "name": "Modal 在真实微信运行时打开（覆盖层 + 底部弹层 + 触发器/内容子节点）",
+      "ok": true
+    },
+    {
+      "name": "Modal 内容渲染：日期时间、方案选择器、确认按钮、状态文本",
+      "ok": true
+    },
+    {
+      "name": "DateTimeInput 渲染为微信原生 picker（mode=date/time）",
+      "ok": true
+    },
+    {
+      "name": "DateTimeInput 日期+时间组合变更写回 /quick/dateTime，并同步显示 2026-12-30 / 16:45",
+      "ok": true
+    },
+    {
+      "name": "真实指针点击 Modal 内「深度体验」：session /quick/plan=[\"deep\"] 并重渲染选中态",
+      "ok": true,
+      "detail": "clicked in 6989ms"
+    },
+    {
+      "name": "真实指针点击「确认预订」：action → mock Agent → /quick/status 即时回写日期 2026-12-30 16:45 / 深度体验",
+      "ok": true,
+      "detail": "confirmed in 12095ms"
+    },
+    {
+      "name": "真实指针点击 Modal 关闭按钮：覆盖层从 WXML 移除",
+      "ok": true,
+      "detail": "closed in 10457ms"
+    },
+    {
+      "name": "表单切换后显示预约卡片，初始提交按钮带 is-disabled 类且校验错误可见",
+      "ok": true
+    },
+    {
+      "name": "初始禁用态按钮点击不触发表单提交，/booking/status 未改变",
+      "ok": true
+    },
+    {
+      "name": "姓名输入写回 /booking/name=林克；邮箱/同意项未就绪时提交仍禁用",
+      "ok": true
+    },
+    {
+      "name": "邮箱格式错误：@checks 消息「邮箱格式似乎不正确」渲染，提交保持禁用",
+      "ok": true
+    },
+    {
+      "name": "合法邮箱清除错误提示；未勾选同意项时仍被布尔校验锁定",
+      "ok": true
+    },
+    {
+      "name": "表单 ChoicePicker 多选：点击「摄影记录」后 /booking/addons=[\"window\",\"photo\"]",
+      "ok": true
+    },
+    {
+      "name": "勾选同意项后布尔校验通过：has-error 文案消失、提交按钮移除 is-disabled",
+      "ok": true
+    },
+    {
+      "name": "提交 action → mock Agent → updateDataModel：状态与确认邮箱文案渲染",
+      "ok": true,
+      "detail": "\"**预约已提交** · 已为 林克 保留 2026-12-28 14:30 的标准体验名额，确认邮件将发送至 link@example.com。\""
+    },
+    {
+      "name": "提交后的数据模型保留最新输入（姓名/邮箱/附加项/同意）",
+      "ok": true
+    },
+    {
+      "name": "重置表单：字段清空、agree 复位、状态回写、提交锁定与错误提示重新出现",
+      "ok": true
+    },
+    {
+      "name": "微信开发者工具运行时无未捕获异常（mp exception）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "运行期间未收到 console error 级日志事件",
+      "ok": true,
+      "detail": "1 console events, 0 errors"
+    }
+  ],
+  "modalPointer": {
+    "steps": [
+      {
+        "step": "click-chip-deep",
+        "elapsedMs": 6989,
+        "result": "quick.plan=[\"deep\"]"
+      },
+      {
+        "step": "click-confirm",
+        "elapsedMs": 12094,
+        "result": "quick.status updated"
+      },
+      {
+        "step": "click-close",
+        "elapsedMs": 10457,
+        "result": "overlay removed"
+      }
+    ],
+    "driver": "CUA 真实窗口指针点击（桌面微信开发者工具模拟器）"
+  },
+  "exceptions": [],
+  "consoleEvents": [
+    {
+      "type": "info",
+      "args": [
+        "[a2ui-demo] debug session exposed",
+        "object"
+      ]
+    },
+    {
+      "type": "info",
+      "args": [
+        "[a2ui-demo] debug session exposed",
+        "object"
+      ]
+    }
+  ],
+  "notes": [
+    "Taro 3.6.37 在微信模拟器中的运行时内联 CSS 变量为解析后的 px（390 视口：28 设计 px → 14px）；静态 WXSS 仍为 rpx（341 处）。"
+  ],
+  "failure": null,
+  "runtimeLogEventCount": 1
+}

@@ -1,0 +1,188 @@
+{
+  "generatedAt": "2026-12-23T03:44:48.740Z",
+  "runtime": "Taro 3.6.37 · React 18 · Chrome headless · 390x844",
+  "url": "http://127.0.0.1:4173/",
+  "ok": true,
+  "checks": [
+    {
+      "name": "页面标题为 A2UI · Taro 3",
+      "ok": true
+    },
+    {
+      "name": "Surface 与宿主页面共享同一套主题变量",
+      "ok": true
+    },
+    {
+      "name": "主题字号/圆角/阴影 Token 在 H5 运行时转换为 rem 并可被组件继承",
+      "ok": true,
+      "detail": "{\"font\":\"0.7rem\",\"radius\":\"0.7rem\",\"shadow\":\"0 0.4rem 1.1rem rgba(15, 23, 42, 0.07)\"}"
+    },
+    {
+      "name": "卡片字号/圆角/内边距与 750 设计稿缩放一致（约 14.56px）",
+      "ok": true,
+      "detail": "14.56px / 14.56px"
+    },
+    {
+      "name": "卡片使用主题表面色",
+      "ok": true,
+      "detail": "rgb(255, 255, 255)"
+    },
+    {
+      "name": "图标以 CSS mask + SVG data URI 渲染，尺寸随设计稿缩放",
+      "ok": true,
+      "detail": "mask=url(\"data:image/svg+xml,%3Csvg%2 width=20.796875"
+    },
+    {
+      "name": "场景数据绑定文本正常渲染（问候、指标、金额）",
+      "ok": true
+    },
+    {
+      "name": "模板 List 将 3 条目的地渲染为卡片",
+      "ok": true
+    },
+    {
+      "name": "界面包含 18 组件演示所需的卡片、图标与 3 个 Tab",
+      "ok": true,
+      "detail": "cards=12 icons=11 tabs=3"
+    },
+    {
+      "name": "初始 A2UI 数据模型 runtime 为 Taro 3",
+      "ok": true
+    },
+    {
+      "name": "曜石黑主题同步到数据模型、组件表面色与激活态",
+      "ok": true,
+      "detail": "cardBg=rgb(18, 28, 48) textVar=#f2f6ff"
+    },
+    {
+      "name": "曜石黑主题下 A2UI 数据绑定文案正确回显",
+      "ok": true
+    },
+    {
+      "name": "松石青主题变量与宿主背景色同步",
+      "ok": true,
+      "detail": "{\"background\":\"#f1f7f4\",\"bgComputed\":\"rgb(241, 247, 244)\",\"active\":\"jade\"}"
+    },
+    {
+      "name": "紧凑圆角覆盖实时改变卡片 border-radius",
+      "ok": true,
+      "detail": "14.56px -> 10.4px"
+    },
+    {
+      "name": "圆润圆角覆盖实时改变卡片 border-radius",
+      "ok": true,
+      "detail": "14.56px -> 18.72px"
+    },
+    {
+      "name": "切换前表单提交按钮为禁用态（A2UI @checks 驱动）",
+      "ok": true
+    },
+    {
+      "name": "Tabs 面板显示切换（场景隐藏、画廊显示）",
+      "ok": true,
+      "detail": "[\"none\",\"block\",\"none\"]"
+    },
+    {
+      "name": "画廊 TextField 输入实时写回 /profile/name",
+      "ok": true
+    },
+    {
+      "name": "ChoicePicker 可搜索筛选：输入「智能」只显示智能体",
+      "ok": true
+    },
+    {
+      "name": "ChoicePicker 多选：保留已选项 design 并加入 agent",
+      "ok": true
+    },
+    {
+      "name": "ChoicePicker 恢复全部选项且选中态正确（design、agent）",
+      "ok": true,
+      "detail": "[{\"text\":\"界面设计\",\"pressed\":\"true\"},{\"text\":\"前端工程\",\"pressed\":\"false\"},{\"text\":\"智能体\",\"pressed\":\"true\"},{\"text\":\"品牌视觉\",\"pressed\":\"false\"}]"
+    },
+    {
+      "name": "Slider 真实触摸拖拽后写回 /profile/budget 并更新数值标签",
+      "ok": true,
+      "detail": "2600 -> {\"value\":4000,\"label\":\"4000\"} (width=289.65625)"
+    },
+    {
+      "name": "CheckBox 点击切换 /profile/agree 为 false 并更新 aria-checked",
+      "ok": true
+    },
+    {
+      "name": "回到场景 Tab 后面板重新显示",
+      "ok": true
+    },
+    {
+      "name": "Modal 打开后显示原生 View 弹层（fixed、z-index 900、role=dialog）",
+      "ok": true,
+      "detail": "{\"role\":\"dialog\",\"ariaModal\":\"true\",\"ariaLabel\":\"弹窗内容\",\"position\":\"fixed\",\"zIndex\":\"900\",\"overlayBg\":\"rgba(15, 23, 42, 0.48)\",\"sheetBg\":\"rgb(255, 255, 255)\",\"sheetRadius\":\"18.72px\",\"text\":\"A2UI\\n×\\n预订"
+    },
+    {
+      "name": "弹层使用当前主题的遮罩/表面色/圆角 Token",
+      "ok": true,
+      "detail": "rgba(15, 23, 42, 0.48) / rgb(255, 255, 255) / 18.72px"
+    },
+    {
+      "name": "Modal 内容节点渲染日期时间、方案选择器与确认按钮",
+      "ok": true
+    },
+    {
+      "name": "Modal 确认触发 quick_confirm action，Agent 回写并即时显示名额信息",
+      "ok": true,
+      "detail": "已为你保留 2026-12-29 15:00 的深度体验名额，稍后将收到确认信息。"
+    },
+    {
+      "name": "关闭按钮收起弹层 DOM",
+      "ok": true
+    },
+    {
+      "name": "表单初始：提交按钮 aria-disabled=true",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "表单初始：同意项未勾选并展示校验错误",
+      "ok": true
+    },
+    {
+      "name": "姓名输入写回模型，但误填邮箱与未同意时提交仍禁用",
+      "ok": true
+    },
+    {
+      "name": "邮箱校验失败：展示 @checks 消息且保持禁用",
+      "ok": true
+    },
+    {
+      "name": "合法邮箱清除错误，但未同意预约说明时仍锁定",
+      "ok": true
+    },
+    {
+      "name": "表单 ChoicePicker 多选写回 /booking/addons",
+      "ok": true
+    },
+    {
+      "name": "勾选同意项后布尔校验通过、提交按钮解锁",
+      "ok": true
+    },
+    {
+      "name": "提交 action → mock Agent → updateDataModel：预约状态即时显示",
+      "ok": true,
+      "detail": "**预约已提交** · 已为 林克 保留 2026-12-28 14:30 的标准体验名额，确认邮件将发送至 link@example.com。"
+    },
+    {
+      "name": "提交后数据模型保留最新输入（姓名/邮箱/附加项/同意）",
+      "ok": true
+    },
+    {
+      "name": "重置表单：字段清空、状态回写、校验错误重现并重新锁定",
+      "ok": true
+    },
+    {
+      "name": "浏览器 console 无 error 且无未捕获异常",
+      "ok": true
+    }
+  ],
+  "failure": null,
+  "consoleErrors": [],
+  "passed": 40
+}

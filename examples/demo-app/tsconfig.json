@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "jsx": "react",
+    "allowJs": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strict": false,
+    "noEmit": true,
+    "lib": ["ES2020", "DOM"],
+    "types": ["@tarojs/taro", "webpack-env"]
+  },
+  "include": ["./src", "./types", "./config"],
+  "compileOnSave": false
+}

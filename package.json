@@ -1,0 +1,81 @@
+{
+  "name": "taro-app-a2ui",
+  "version": "0.1.0",
+  "description": "A themeable A2UI v1.0 renderer and component library for Taro 3 (React, H5 & WeChat mini programs).",
+  "keywords": [
+    "a2ui",
+    "taro",
+    "taro3",
+    "taro-ui",
+    "react",
+    "miniprogram",
+    "weapp",
+    "generative-ui",
+    "component-library",
+    "theme-tokens"
+  ],
+  "license": "MIT",
+  "main": "dist/index.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/index.d.ts",
+  "style": "dist/styles/index.css",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles/index.css",
+    "./theme.css": "./dist/theme/tokens.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:core": "npm run build && node --test tests/*.test.mjs",
+    "test:unit": "vitest run",
+    "test": "npm run test:core && npm run test:unit",
+    "pack:demo": "npm run build && npm pack --pack-destination examples/demo-app/vendor",
+    "demo:sync": "node scripts/sync-demo-package.mjs",
+    "demo:build:h5": "npm run demo:sync && npm --prefix examples/demo-app run build:h5",
+    "demo:build:weapp": "npm run demo:sync && npm --prefix examples/demo-app run build:weapp",
+    "verify:h5": "node scripts/verify-h5.mjs",
+    "verify:wechat": "node scripts/verify-wechat.mjs",
+    "pack:check": "npm run build && npm pack --dry-run",
+    "prepublishOnly": "npm test"
+  },
+  "peerDependencies": {
+    "@tarojs/components": ">=3.4.0 <4",
+    "@tarojs/taro": ">=3.4.0 <4",
+    "react": ">=17.0.0"
+  },
+  "devDependencies": {
+    "@tarojs/components": "3.6.37",
+    "@tarojs/taro": "3.6.37",
+    "@testing-library/dom": "10.4.0",
+    "@testing-library/react": "16.1.0",
+    "@types/react": "18.2.79",
+    "@types/react-dom": "18.2.25",
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1",
+    "jsdom": "25.0.1",
+    "miniprogram-automator": "^0.13.0",
+    "puppeteer-core": "^24.10.2",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "typescript": "5.4.5",
+    "vitest": "2.1.8"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

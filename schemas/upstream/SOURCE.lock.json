@@ -1,0 +1,22 @@
+{
+  "source": "https://github.com/a2ui-project/a2ui",
+  "commit": "f89363b19ea5e8d0bf6fc4d143cecd8f2fcf3f5d",
+  "committedAt": "2026-12-22T18:48:31Z",
+  "license": "Apache-2.0 (see LICENSE in this directory)",
+  "note": "Vendored unmodified upstream schemas, Basic Catalog and selected conformance fixtures for local schema tests. No upstream runtime code is bundled.",
+  "files": {
+    "LICENSE": "8c8b5b632d56c4c1658296963c693db5396772a33caaddb9a22593c4155c437a",
+    "v1_0/agent_to_renderer.json": "d15e9233bffd8a73f7e5b043a2b095eb5418d5779364b45db30a2f9ce70c3b61",
+    "v1_0/catalog_definition.json": "3c5b18ba73249b8bfbf7c92bfd18f13b88eec367bc3164905ee4d9639ba982cc",
+    "v1_0/common_types.json": "a0b7eba6314bc286b7e97164a7c024a81c79f351abb56937074fb65bad515754",
+    "v1_0/renderer_to_agent.json": "37943270bac2435bf3c571ce88bf22d0905c0e3fd4a4bea7e5a1387759828931",
+    "catalogs/basic/v1/catalog.json": "4d625000da803693b778473ccb72c85d5f975a84cab2c175b6117e8d27c123db",
+    "conformance/test_v10_basic_validation_schema.json": "7d99cce389501d680ce0c3dc7b100a95d09f1761c5766f9a84e2fe3dc5f84586"
+  },
+  "conformanceFixtures": {
+    "tests/conformance/fixtures/catalog-aware/button_checks.json": "1fafaab78eaca43beab1c2b5193a6378dc0c5098b37b2f4b5145867e7ccc752d",
+    "tests/conformance/fixtures/call_agent_function_message.json": "9dfa8c75c78dda402dd09bb5a95cea90dbbe2bef2524f3873503d88b3aea81ce",
+    "tests/conformance/fixtures/function_response.json": "d3784912a406e5626530583d5a1698b1ec265e33bc3d6965df5933710c99131d",
+    "tests/conformance/fixtures/catalog-aware/tabs_checks.json": "390e42fab63f9c2918f094177b32d88c2d50661d71737abe77a03969618f451b"
+  }
+}

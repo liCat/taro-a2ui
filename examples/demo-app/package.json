@@ -1,0 +1,43 @@
+{
+  "name": "taro-app-a2ui-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Taro 3 React showcase for taro-app-a2ui",
+  "scripts": {
+    "build:h5": "taro build --type h5",
+    "build:weapp": "taro build --type weapp",
+    "dev:h5": "npm run build:h5 -- --watch",
+    "dev:weapp": "npm run build:weapp -- --watch",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@babel/runtime": "^7.21.5",
+    "@tarojs/components": "3.6.37",
+    "@tarojs/helper": "3.6.37",
+    "@tarojs/plugin-framework-react": "3.6.37",
+    "@tarojs/plugin-platform-h5": "3.6.37",
+    "@tarojs/plugin-platform-weapp": "3.6.37",
+    "@tarojs/react": "3.6.37",
+    "@tarojs/runtime": "3.6.37",
+    "@tarojs/shared": "3.6.37",
+    "@tarojs/taro": "3.6.37",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "taro-app-a2ui": "file:vendor/taro-app-a2ui-0.1.0.tgz"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.21.5",
+    "@pmmmwh/react-refresh-webpack-plugin": "^0.5.10",
+    "@tarojs/cli": "3.6.37",
+    "@tarojs/taro-loader": "3.6.37",
+    "@tarojs/webpack5-runner": "3.6.37",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@types/webpack-env": "^1.18.0",
+    "babel-preset-taro": "3.6.37",
+    "postcss": "^8.4.18",
+    "react-refresh": "^0.14.0",
+    "typescript": "^5.4.5",
+    "webpack": "5.78.0"
+  }
+}

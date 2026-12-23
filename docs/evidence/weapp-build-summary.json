@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-12-23T03:13:14.335Z",
+  "command": "npm --prefix examples/demo-app run build:weapp (Taro 3.6.37, webpack 5.78.0)",
+  "buildSucceeded": true,
+  "runtimeExecutedInWechatDevTools": true,
+  "appJson": {
+    "pages": [
+      "pages/index/index"
+    ],
+    "navigationBarTitleText": "A2UI · Taro 3"
+  },
+  "artifacts": {
+    "app.js": 95926,
+    "base.wxml": 60876,
+    "pages/index/index.js": 113876,
+    "pages/index/index.wxss": 28502
+  },
+  "checks": {
+    "wxssRpxTokenCount": 341,
+    "wxssUnconvertedPxTokenCount": 0,
+    "themeTokenFallback": "border-radius:var(--a2ui-radius-lg,28rpx)",
+    "requiredStyleClassesPresent": true,
+    "iconMaskInlineStylePreservedInPageJs": true,
+    "audioApiReferenceInPageJs": true,
+    "unknownFallbackInPageJs": true,
+    "staticImagesCopied": true
+  },
+  "runtimeEvidence": "docs/evidence/wechat-results.json",
+  "runtimeVerification": {
+    "tool": "微信开发者工具 2.02.2612010 Stable 模拟器 iPhone 12/13 Pro",
+    "baseLibrary": "3.18.2",
+    "passed": 40,
+    "exceptions": 0,
+    "verifiedAt": "2026-12-23T03:43:37.156Z"
+  }
+}
