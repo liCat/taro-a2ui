@@ -23,7 +23,7 @@
     "@tarojs/taro": "3.6.37",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "@keliyxyz/taro-app-a2ui": "file:vendor/keliyxyz-taro-app-a2ui-0.1.0.tgz"
+    "@keliyxyz/taro-app-a2ui": "file:vendor/keliyxyz-taro-app-a2ui-0.1.1.tgz"
   },
   "devDependencies": {
     "@babel/core": "^7.21.5",
