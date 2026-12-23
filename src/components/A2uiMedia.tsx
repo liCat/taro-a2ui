@@ -93,6 +93,7 @@ export function A2uiVideo({ url = '', posterUrl = '', a11y, className }: A2uiVid
           src={url}
           poster={posterUrl}
           controls
+          {...({ preload: 'none' } as any)}
           showCenterPlayBtn
           enableProgressGesture
           objectFit='cover'

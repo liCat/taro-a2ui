@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "generatedAt": "2026-12-23T14:49:58.341Z",
+  "url": "http://127.0.0.1:4173/",
+  "prompt": "生成一个周末咖啡店点单界面：标题、说明、饮品多选、甜度单选、备注输入、提交按钮和提交后状态文字。中文文案。",
+  "model": "openai-fast",
+  "actualModel": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+  "componentsCount": 9,
+  "messagesCount": 1,
+  "statusText": "真实模型 openai-fast 已生成 9 个组件（1 条 A2UI 消息）",
+  "consoleErrors": [],
+  "failedRequests": [],
+  "endpoint": "https://text.pollinations.ai/openai",
+  "aiStatusText": "等待操作",
+  "aiDataModel": {
+    "drink": [
+      "latte"
+    ],
+    "sweetness": [
+      "halfSugar"
+    ],
+    "note": "",
+    "status": "等待操作"
+  },
+  "elapsedMs": 2481,
+  "screenshots": {
+    "panel": "/Users/keli/Documents/a2ui/taro-a2ui/docs/assets/h5-ai-panel.png",
+    "generated": "/Users/keli/Documents/a2ui/taro-a2ui/docs/assets/h5-ai-generated.png"
+  }
+}

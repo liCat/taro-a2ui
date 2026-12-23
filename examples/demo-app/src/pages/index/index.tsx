@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { Text, View } from '@tarojs/components'
+import { Text, Textarea, View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import {
   A2uiSurface,
@@ -11,6 +11,7 @@ import {
 import type { A2uiSession } from '@keliyxyz/taro-app-a2ui'
 import { createShowcaseMessages } from '../../demo/demo-data.mjs'
 import { attachDemoAgent } from '../../demo/mock-agent.mjs'
+import { attachLlmActionAgent, callLlm, getLlmConfig } from '../../demo/llm-agent.mjs'
 import './index.css'
 
 const THEME_OPTIONS = [
@@ -26,16 +27,48 @@ const RADIUS_OPTIONS = [
   { key: 'round', name: '圆润', radius: { sm: '18px', md: '26px', lg: '36px', xl: '46px' } }
 ] as Array<{ key: string; name: string; radius: Record<string, string> }>
 
+const QUICK_PROMPTS = [
+  { label: '咖啡店点单', text: '生成一个周末咖啡店点单界面：标题、说明、饮品多选、甜度单选、备注输入、提交按钮和提交后状态文字。中文文案。' },
+  { label: '健身周报', text: '生成一个简洁的健身周报界面：本周运动次数、目标完成度滑块、几条成就列表和查看详情按钮。中文文案。' },
+  { label: '旅行预订', text: '生成一个旅行预订确认页：行程卡片、到访日期时间、预算滑块、同意复选框、确认按钮和状态提示。中文文案。' }
+]
+
+function requestJson({ url, method, headers, body, timeout }: any) {
+  return Taro.request({
+    url,
+    method,
+    header: headers,
+    data: typeof body === 'string' ? JSON.parse(body) : body,
+    timeout
+  }).then((response: any) => ({ status: response.statusCode, data: response.data }))
+    .catch((error: any) => {
+      throw new Error((error && (error.errMsg || error.message)) || '网络请求失败')
+    })
+}
+
 function createDemoSession(): { session: A2uiSession; disconnect: () => void } {
   const session = createA2uiSession({ locale: 'zh-CN' })
-  const disconnect = attachDemoAgent(session)
+  const disconnectAgent = attachDemoAgent(session)
+  const disconnectLlm = attachLlmActionAgent(session)
   session.ingest(createShowcaseMessages())
-  return { session, disconnect: typeof disconnect === 'function' ? disconnect : () => {} }
+  return {
+    session,
+    disconnect: () => {
+      if (typeof disconnectAgent === 'function') disconnectAgent()
+      if (typeof disconnectLlm === 'function') disconnectLlm()
+    }
+  }
 }
 
 export default function IndexPage() {
   const [themeKey, setThemeKey] = useState('aurora')
   const [radiusKey, setRadiusKey] = useState('standard')
+  const [aiPrompt, setAiPrompt] = useState('生成一个周末咖啡店点单界面：标题、说明、饮品多选、甜度单选、备注输入、提交按钮和提交后状态文字。中文文案。')
+  const [aiLoading, setAiLoading] = useState(false)
+  const [aiError, setAiError] = useState('')
+  const [aiStatus, setAiStatus] = useState('')
+  const [aiReady, setAiReady] = useState(false)
+  const [aiModelLabel, setAiModelLabel] = useState('')
   const demoRef = useRef<{ session: A2uiSession; disconnect: () => void } | null>(null)
   if (!demoRef.current) demoRef.current = createDemoSession()
   const { session, disconnect } = demoRef.current
@@ -86,6 +119,54 @@ export default function IndexPage() {
       if (result && typeof result.catch === 'function') result.catch(() => {})
     } catch (error) {
       // 某些宿主禁用了剪贴板能力，复制失败不影响页面演示。
+    }
+  }
+
+  function applyQuickPrompt(text: string) {
+    setAiPrompt(text)
+    setAiError('')
+  }
+
+  async function generateAi() {
+    if (aiLoading) return
+    const prompt = aiPrompt.trim()
+    if (!prompt) {
+      setAiError('请输入界面需求')
+      return
+    }
+    setAiLoading(true)
+    setAiError('')
+    setAiStatus('正在调用真实大模型，生成 A2UI v1.0 消息…')
+    const beforeDiagnostics = typeof (session as any).getDiagnostics === 'function' ? (session as any).getDiagnostics().length : 0
+    try {
+      const config = getLlmConfig()
+      const result = await callLlm({ prompt, config, request: requestJson })
+      session.ingest({ version: '1.0', deleteSurface: { surfaceId: 'ai' } })
+      session.ingest(result.messages as any)
+      setAiReady(true)
+      setAiModelLabel(config.model || result.model || 'LLM')
+      setAiStatus(`真实模型 ${config.model || result.model || 'LLM'} 已生成 ${result.componentsCount} 个组件（${result.messages.length} 条 A2UI 消息）`)
+      if (typeof globalThis !== 'undefined' && (globalThis as any).__A2UI_DEMO__) {
+        ;(globalThis as any).__A2UI_DEMO__.lastLlm = {
+          model: config.model || result.model || 'LLM',
+          actualModel: result.model || '',
+          endpoint: result.endpoint || config.endpoint || '',
+          prompt,
+          componentsCount: result.componentsCount,
+          messagesCount: result.messages.length,
+          statusText: `真实模型 ${config.model || result.model || 'LLM'} 已生成 ${result.componentsCount} 个组件（${result.messages.length} 条 A2UI 消息）`,
+          generatedAt: new Date().toISOString()
+        }
+      }
+      const diagnostics = typeof (session as any).getDiagnostics === 'function'
+        ? (session as any).getDiagnostics().slice(beforeDiagnostics).filter((item: any) => item.code === 'VALIDATION_FAILED' || item.code === 'UNKNOWN_COMPONENT')
+        : []
+      if (diagnostics.length) setAiError(`模型输出有 ${diagnostics.length} 条校验提示：${diagnostics[0].message}`)
+    } catch (error: any) {
+      setAiError(error && error.message ? error.message : String(error))
+      setAiStatus('')
+    } finally {
+      setAiLoading(false)
     }
   }
 
@@ -190,6 +271,46 @@ export default function IndexPage() {
               <Text className='demo-copy-tokens-text'>复制 CSS</Text>
             </View>
           </View>
+        </View>
+
+        <View className='demo-ai-panel'>
+          <View className='demo-ai-head'>
+            <View>
+              <Text className='demo-ai-title'>真实大模型 · A2UI 实时生成</Text>
+              <Text className='demo-ai-sub'>输入需求 → 模型输出 A2UI v1.0 消息 → 原生渲染</Text>
+            </View>
+            <View className='demo-ai-badge'>
+              <Text className='demo-ai-badge-text'>LIVE LLM</Text>
+            </View>
+          </View>
+          <Textarea
+            className='demo-ai-input'
+            value={aiPrompt}
+            placeholder='描述你想要的界面，例如：生成一个周末咖啡店点单界面…'
+            maxlength={-1}
+            autoHeight
+            onInput={(event: any) => setAiPrompt(event && event.detail ? event.detail.value : '')}
+          />
+          <View className='demo-ai-chips'>
+            {QUICK_PROMPTS.map((item) => (
+              <View key={item.label} className='demo-ai-chip' onClick={() => applyQuickPrompt(item.text)}>
+                <Text className='demo-ai-chip-text'>{item.label}</Text>
+              </View>
+            ))}
+            <View
+              className={'demo-ai-generate' + (aiLoading ? ' is-loading' : '')}
+              role='button'
+              onClick={generateAi}
+            >
+              <Text className='demo-ai-generate-text'>{aiLoading ? '生成中…' : '生成界面'}</Text>
+            </View>
+          </View>
+          {aiError ? <Text className='demo-ai-error'>{aiError}</Text> : aiStatus ? <Text className='demo-ai-status'>{aiStatus}</Text> : null}
+          {aiReady ? (
+            <View className='demo-ai-result'>
+              <A2uiSurface session={session} surfaceId='ai' theme={activeTheme} />
+            </View>
+          ) : null}
         </View>
 
         <View className='demo-surface-wrap'>

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T03:44:48.740Z",
+  "generatedAt": "2026-12-23T14:46:02.151Z",
   "runtime": "Taro 3.6.37 · React 18 · Chrome headless · 390x844",
   "url": "http://127.0.0.1:4173/",
   "ok": true,
@@ -43,7 +43,7 @@
     {
       "name": "界面包含 18 组件演示所需的卡片、图标与 3 个 Tab",
       "ok": true,
-      "detail": "cards=12 icons=11 tabs=3"
+      "detail": "cards=14 icons=11 tabs=3"
     },
     {
       "name": "初始 A2UI 数据模型 runtime 为 Taro 3",

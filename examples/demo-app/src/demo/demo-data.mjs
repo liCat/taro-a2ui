@@ -200,7 +200,7 @@ export const SHOWCASE_COMPONENTS = [
   // --------------------------------------------------------------------------
   // Tab 2: component gallery
   // --------------------------------------------------------------------------
-  { id: 'galleryTab', component: 'Column', children: ['typographyCard', 'iconCard', 'imageCard', 'interactiveCard', 'buttonCard'] },
+  { id: 'galleryTab', component: 'Column', children: ['typographyCard', 'iconCard', 'imageCard', 'mediaCard', 'interactiveCard', 'buttonCard', 'catalogMatrixCard'] },
 
   { id: 'typographyCard', component: 'Card', child: 'typoCol' },
   { id: 'typoCol', component: 'Column', children: ['typoTitle', 'typoBody', 'typoQuote', 'typoList', 'typoCode'] },
@@ -227,6 +227,21 @@ export const SHOWCASE_COMPONENTS = [
   { id: 'imageTitle', component: 'Text', text: '### 图像与场景' },
   { id: 'showcaseImage', component: 'Image', url: '/static/showcase-cover.png', description: 'A2UI 抽象星环插画', fit: 'cover', variant: 'header' },
   { id: 'imageCaption', component: 'Text', text: 'Image 组件 · 自适应圆角与裁切 · 加载失败自动兜底', variant: 'caption' },
+
+  { id: 'mediaCard', component: 'Card', child: 'mediaCol' },
+  { id: 'mediaCol', component: 'Column', children: ['mediaTitle', 'mediaVideo', 'mediaVideoCaption', 'mediaAudio', 'mediaDivider', 'mediaCaption'] },
+  { id: 'mediaTitle', component: 'Text', text: '### 媒体与分隔' },
+  { id: 'mediaVideo', component: 'Video', url: '/static/a2ui-showcase.mp4', posterUrl: '/static/a2ui-showcase-poster.png' },
+  { id: 'mediaVideoCaption', component: 'Text', text: 'Video 组件 · 本地 MP4 演示视频 + 海报封面', variant: 'caption' },
+  { id: 'mediaAudio', component: 'AudioPlayer', url: '/static/a2ui-tone.mp3', description: 'A2UI 演示音频 · 1 秒提示音' },
+  { id: 'mediaDivider', component: 'Divider', axis: 'horizontal' },
+  { id: 'mediaCaption', component: 'Text', text: 'AudioPlayer 与 Divider · 本地静态媒体，无需远程域名', variant: 'caption' },
+
+  { id: 'catalogMatrixCard', component: 'Card', child: 'catalogMatrixCol' },
+  { id: 'catalogMatrixCol', component: 'Column', children: ['catalogMatrixTitle', 'catalogMatrixList', 'catalogMatrixCaption'] },
+  { id: 'catalogMatrixTitle', component: 'Text', text: '### 全部 18 个 Basic Catalog 组件' },
+  { id: 'catalogMatrixList', component: 'Text', text: '**Text** · **Image** · **Icon** · **Video** · **AudioPlayer** · **Row** · **Column** · **List** · **Card** · **Tabs** · **Modal** · **Divider** · **Button** · **TextField** · **CheckBox** · **ChoicePicker** · **Slider** · **DateTimeInput**' },
+  { id: 'catalogMatrixCaption', component: 'Text', text: '本页静态展示全部 18 个组件；顶部「真实大模型」面板可让模型实时生成新的 A2UI 界面。', variant: 'caption' },
 
   { id: 'interactiveCard', component: 'Card', child: 'interactiveCol' },
   { id: 'interactiveCol', component: 'Column', children: ['interactiveTitle', 'profileName', 'profileInterests', 'profileBudget', 'profileAgree', 'profileHint'] },
@@ -404,7 +419,7 @@ export const SHOWCASE_COMPONENTS = [
   },
   { id: 'bookingResetLabel', component: 'Text', text: '重置表单' },
   { id: 'bookingStatus', component: 'Text', text: path('/booking/status'), variant: 'caption' },
-  { id: 'privacyNote', component: 'Text', text: '本页面完全离线运行，用于验证 taro-app-a2ui 的组件、主题 Token 与交互能力。', variant: 'caption' }
+  { id: 'privacyNote', component: 'Text', text: '静态展示与表单交互仅在本地数据模型运行；顶部「真实大模型」面板会按需调用网络生成 A2UI 消息。', variant: 'caption' }
 ]
 
 export function createShowcaseMessages() {

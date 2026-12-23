@@ -222,3 +222,21 @@ Vitest 通过 `tests/mocks/taro.ts` 与 `tests/mocks/taro-components.tsx` 将 Ta
 - 完整运行时 JSON Schema 严格校验、自定义 Catalog codegen（上游路线图 0.2）；
 - Video/AudioPlayer 的真实媒体播放、DateTimeInput 的原生弹层交互自动化；
 - npm 正式发布（修改 `package.json` 的 `repository`/`homepage`/publishConfig 后按团队流程发布）。
+
+## 8. 界面与验收截图
+
+以下截图来自真实 Taro 3 生产构建，位于 `docs/assets/`。H5 截图由 `scripts/verify-h5.mjs` 与 `scripts/verify-h5-ai.mjs` 驱动真实交互/真实模型后生成；微信截图来自微信开发者工具模拟器。
+
+| 真实大模型 A2UI 生成面板 | 真实模型生成的 A2UI 界面 |
+| --- | --- |
+| ![真实大模型面板](assets/h5-ai-panel.png) | ![真实模型生成结果](assets/h5-ai-generated.png) |
+
+| 全组件画廊 · 媒体与分隔（Video / AudioPlayer / Divider） | 全部 18 个 Basic Catalog 组件 |
+| --- | --- |
+| ![媒体与分隔](assets/h5-gallery-media.png) | ![全部 18 个组件](assets/h5-catalog-matrix.png) |
+
+| H5 默认主题 | H5 组件画廊 |
+| --- | --- |
+| ![H5 默认主题](assets/h5-aurora-home.png) | ![H5 组件画廊](assets/h5-gallery-filled.png) |
+
+> 真实大模型证据见 `docs/evidence/llm-results.json`：2026-12-23 实时调用 `https://text.pollinations.ai/openai`（`openai-fast`，实际模型 `accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b`），生成 9 个组件 / 1 条 A2UI `createSurface` 消息。

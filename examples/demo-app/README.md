@@ -1,6 +1,6 @@
 # @keliyxyz/taro-app-a2ui Demo（Taro 3.6.37 · React · Webpack 5）
 
-这是 `@keliyxyz/taro-app-a2ui` 的完整离线 Showcase：同一组 A2UI v1.0 消息驱动三套主题、场景体验、组件画廊与带校验的预约表单，并使用 `src/demo/mock-agent.mjs` 演示 `action → mock Agent → updateDataModel → 界面回写` 的闭环。
+这是 `@keliyxyz/taro-app-a2ui` 的完整 Showcase：同一组 A2UI v1.0 消息驱动三套主题、场景体验、全组件画廊与带校验的预约表单，展示全部 18 个 Basic Catalog 组件（含本地媒体 Video / AudioPlayer 与 Divider）。除使用 `src/demo/mock-agent.mjs` 演示离线 `action → mock Agent → updateDataModel → 界面回写` 外，顶部还提供**真实大模型 A2UI 生成面板**（`src/demo/llm-agent.mjs`，调用 OpenAI 兼容 `/chat/completions` 并渲染到 `ai` surface）。
 
 ## 快速开始
 
@@ -43,10 +43,11 @@ npm run type-check
 ## 页面结构
 
 - 顶部品牌区 + 三套主题切换（云境蓝 / 松石青 / 曜石黑）+ 三档圆角覆盖（紧凑 / 标准 / 圆润）+ 复制当前 Token CSS。
+- **真实大模型 · A2UI 实时生成**：输入自然语言需求（或选快捷提示），调用真实模型输出 A2UI v1.0 消息并归一化后渲染到独立 `ai` surface；默认公共端点 `https://text.pollinations.ai/openai` / `openai-fast`（匿名额度约 45 秒 1 次），可用 `window.__A2UI_LLM_CONFIG__` 覆盖为自己的 OpenAI 兼容端点/模型/Key。
 - `<A2uiSurface session={session} surfaceId="showcase" theme={activeTheme} />` 渲染全部 A2UI Surface。
 - 三个 Tab 全部由 A2UI 消息定义（`src/demo/demo-data.mjs`）：
   1. **场景体验**：模板 List 的目的地卡片、指标卡片、`Modal` 快速预订（`DateTimeInput`、`ChoicePicker`、确认按钮 action）。
-  2. **组件画廊**：Markdown（标题、粗斜体、行内代码、引用、列表、代码块）、59 图标中的代表图标、Image 封面、TextField、可搜索多选 ChoicePicker、Slider、CheckBox、三种 Button。
+  2. **组件画廊**：Markdown（标题、粗斜体、行内代码、引用、列表、代码块）、59 图标中的代表图标、Image 封面、**Video 本地视频 + 海报、AudioPlayer 本地音频、Divider**、全部 18 组件清单，以及 TextField、可搜索多选 ChoicePicker、Slider、CheckBox、三种 Button。
   3. **表单校验**：TextField / ChoicePicker / DateTimeInput / Slider / CheckBox 的 `@checks` 校验，提交按钮自动禁用/解锁，提交后 mock Agent 写回 `/booking/status`，支持重置。
 - Demo 在 effect 中把 `{ session }` 挂到 `globalThis.__A2UI_DEMO__`，供 `scripts/verify-h5.mjs`（H5 中 `globalThis === window`）与 `scripts/verify-wechat.mjs`（微信 AppService）核对数据模型；仅存在于 Demo 页面，组件库本身不依赖该调试句柄。
 
@@ -55,6 +56,13 @@ npm run type-check
 ```bash
 # 在仓库根目录，先构建 H5 并启动 examples/demo-app/scripts/serve-h5.mjs
 npm run verify:h5
+```
+
+真实大模型 H5 验收与截图（需先构建 H5 并启动 `serve-h5.mjs`）：
+
+```bash
+node scripts/verify-h5-ai.mjs
+# 输出 docs/assets/h5-ai-panel.png、h5-ai-generated.png 与 docs/evidence/llm-results.json
 ```
 
 脚本默认用本机 Chrome（`C:/Program Files/Google/Chrome/Application/chrome.exe` 或 `CHROME_PATH`），在 390×844 视口下驱动真实点击、键盘输入与 CDP 触摸拖拽，输出：

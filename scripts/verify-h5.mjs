@@ -145,11 +145,15 @@ async function typeInto(selector, text, { clear = false } = {}) {
   await element.click()
   await sleep(60)
   if (clear) {
-    await page.keyboard.down('Control')
-    await page.keyboard.press('KeyA')
-    await page.keyboard.up('Control')
-    await page.keyboard.press('Backspace')
-    await sleep(60)
+    // Use the native value setter + input event; OS keyboard select-all
+    // shortcuts differ between macOS/Linux and are fragile in headless Chrome.
+    await element.evaluate((el) => {
+      const proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype
+      const setter = Object.getOwnPropertyDescriptor(proto, 'value')?.set
+      setter?.call(el, '')
+      el.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+    await sleep(180)
   }
   await page.keyboard.type(text, { delay: 25 })
   await sleep(180)
@@ -215,6 +219,23 @@ async function captureFocused(name, selector, height = 1100) {
   })
   await page.setViewport(previous)
   await sleep(250)
+  console.log(`  · 截图 ${name}`)
+}
+
+async function captureByText(name, text) {
+  fs.mkdirSync(SHOT_DIR, { recursive: true })
+  const found = await page.evaluate((text) => {
+    const scroller = document.querySelector('.taro_page')
+    const normalize = (value) => (value || '').replace(/\s+/g, ' ').trim()
+    const target = [...document.querySelectorAll('.a2ui-text')].find((element) => normalize(element.innerText) === text)
+    if (!scroller || !target) return false
+    const top = target.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop
+    scroller.scrollTop = Math.max(0, top - 90)
+    return true
+  }, text)
+  if (!found) throw new Error(`截图目标文本未找到：${text}`)
+  await sleep(350)
+  await page.screenshot({ path: path.join(SHOT_DIR, name) })
   console.log(`  · 截图 ${name}`)
 }
 
@@ -426,6 +447,8 @@ async function main() {
   check('CheckBox 点击切换 /profile/agree 为 false 并更新 aria-checked', (await page.$eval(agreeBox, (el) => el.getAttribute('aria-checked'))) === 'false')
 
   await captureFocused('h5-gallery-filled.png', '.a2ui-tabs-bar', 1200)
+  await captureByText('h5-gallery-media.png', '媒体与分隔')
+  await captureByText('h5-catalog-matrix.png', '全部 18 个 Basic Catalog 组件')
 
   await clickByText('.a2ui-tab', '场景体验')
   await waitUntil(() => page.evaluate(() => document.querySelectorAll('.a2ui-tab')[0].getAttribute('aria-selected') === 'true'), '场景 Tab 激活')

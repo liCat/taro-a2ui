@@ -1,6 +1,6 @@
 # @keliyxyz/taro-app-a2ui
 
-为 **Taro 3（React）** 打造的 A2UI v1.0 渲染器与组件库，由 [`@licat/uni-app-a2ui`](https://github.com/liCat/uni-app-a2ui) `0.1.1` 移植而来。它用声明式 A2UI 消息驱动 H5 与微信小程序中的原生界面，内置「云境蓝 / 松石青 / 曜石黑」三套主题 Token，并保留上游的协议内核、18 个 Basic Catalog 组件、i18n、官方 Schema 校验与离线模拟 Agent。
+为 **Taro 3（React）** 打造的 A2UI v1.0 渲染器与组件库，由 [`@licat/uni-app-a2ui`](https://github.com/liCat/uni-app-a2ui) `0.1.1` 移植而来。它用声明式 A2UI 消息驱动 H5 与微信小程序中的原生界面，内置「云境蓝 / 松石青 / 曜石黑」三套主题 Token，并保留上游的协议内核、18 个 Basic Catalog 组件、i18n、官方 Schema 校验与离线模拟 Agent。Demo 展示全部 18 个组件，并接入真实大模型实时生成 A2UI 消息。
 
 - 当前版本：`0.1.1`（首个 Taro 3 移植版本，已发布到 npm：[`@keliyxyz/taro-app-a2ui`](https://www.npmjs.com/package/@keliyxyz/taro-app-a2ui)）
 - 协议目标：A2UI v1.0（Basic Catalog 18 个组件 / 14 个目录函数 + `@index`）
@@ -9,7 +9,7 @@
 
 ## 界面预览
 
-以下截图均来自真实 Taro 3 生产构建，位于 [`docs/assets`](docs/assets)：H5 截图由无头 Chrome 验收脚本（`scripts/verify-h5.mjs`）驱动真实点击、键盘输入与触摸拖拽后生成；微信小程序截图由微信开发者工具模拟器验收脚本（`scripts/verify-wechat.mjs`）在真实 WXML/AppService 运行时中生成。
+以下截图均来自真实 Taro 3 生产构建，位于 [`docs/assets`](docs/assets)：H5 截图由无头 Chrome 验收脚本（`scripts/verify-h5.mjs`）与真实大模型脚本（`scripts/verify-h5-ai.mjs`）驱动生成；微信小程序截图由微信开发者工具模拟器验收脚本（`scripts/verify-wechat.mjs`）在真实 WXML/AppService 运行时中生成。
 
 | 云境蓝 · 默认主题 | 曜石黑 · 深色主题 |
 | --- | --- |
@@ -22,6 +22,16 @@
 | Modal 预订弹层 | 表单校验通过并提交回写 |
 | --- | --- |
 | <img src="docs/assets/h5-booking-modal.png" width="300" alt="H5 预订弹层"> | <img src="docs/assets/h5-form-submitted.png" width="300" alt="H5 表单提交成功"> |
+
+| 全组件画廊 · 媒体与分隔（Video / AudioPlayer / Divider） | 全部 18 个 Basic Catalog 组件 |
+| --- | --- |
+| <img src="docs/assets/h5-gallery-media.png" width="300" alt="H5 媒体与分隔"> | <img src="docs/assets/h5-catalog-matrix.png" width="300" alt="H5 全部组件清单"> |
+
+| 真实大模型 A2UI 生成面板 | 真实模型生成的咖啡店点单界面 |
+| --- | --- |
+| <img src="docs/assets/h5-ai-panel.png" width="300" alt="H5 真实大模型面板"> | <img src="docs/assets/h5-ai-generated.png" width="300" alt="H5 真实模型生成结果"> |
+
+> 真实大模型截图为 2026-12-23 通过公共 OpenAI 兼容端点 `https://text.pollinations.ai/openai`（`openai-fast`）实时生成并渲染的结果，证据见 [`docs/evidence/llm-results.json`](docs/evidence/llm-results.json)。
 
 ### 微信小程序（微信开发者工具模拟器）
 
@@ -225,6 +235,22 @@ export default function ShowcasePage() {
 `<A2uiSurface>` 订阅 session 的变更并重新解析组件；`<A2uiRenderer session={session} theme={theme} />` 则渲染 session 中当前全部 Surface。宿主通过 `session.onOutbound((envelope, metadata) => ...)` 接收 `action` / `callAgentFunction` / `rendererFunctionResponse`，再调用 `session.ingest(...)` 回写 `updateDataModel` / `updateComponents`。
 
 离线模拟 Agent 与完整三 Tab 示例见 [`examples/demo-app/src/demo/mock-agent.mjs`](examples/demo-app/src/demo/mock-agent.mjs)、[`demo-data.mjs`](examples/demo-app/src/demo/demo-data.mjs) 与 [`index.tsx`](examples/demo-app/src/pages/index/index.tsx)。
+
+### 真实大模型 A2UI 生成
+
+Demo 顶部的「真实大模型 · A2UI 实时生成」面板调用 OpenAI 兼容的 `/chat/completions` 接口，解析模型返回的 A2UI v1.0 `createSurface` 消息并渲染到独立 `ai` surface。默认使用公共匿名端点 `https://text.pollinations.ai/openai` / `openai-fast`（无需 API Key，匿名额度约每 45 秒 1 次请求），可在 `src/index.html` 或宿主启动前覆盖：
+
+```html
+<script>
+  window.__A2UI_LLM_CONFIG__ = {
+    endpoint: 'https://api.deepseek.com/chat/completions',
+    model: 'deepseek-chat',
+    apiKey: 'YOUR_API_KEY'
+  }
+</script>
+```
+
+生产环境请通过服务端代理转发模型请求，不要把 API Key 暴露在 H5/小程序。模型输出由 [`examples/demo-app/src/demo/llm-agent.mjs`](examples/demo-app/src/demo/llm-agent.mjs) 归一化（补齐 root、展开内联子组件、ChoicePicker 数组化、移除非法属性、绑定 `/status`），并有 `tests/demo-llm.test.mjs` 覆盖。离线 Mock Agent 仍负责静态 Demo 的 action 闭环。
 
 ### 协议能力一览
 
@@ -464,11 +490,12 @@ taro-app-a2ui/
 
 | 验证项 | 结果（2026-12-23，本机 Windows + Node 22.21.1） |
 | --- | --- |
-| 根 `npm test` — `node:test` | ✅ **34 / 34 通过**：协议/函数/i18n/官方 Schema、Demo 校验、包导出与产物、Taro H5 与 weapp 产物静态检查 |
+| 根 `npm test` — `node:test` | ✅ **38 / 38 通过**：协议/函数/i18n/官方 Schema、Demo 校验与 Demo LLM 归一化、包导出与产物、Taro H5 与 weapp 产物静态检查 |
 | 根 `npm test` — Vitest | ✅ **23 / 23 通过**（3 个文件）：单位适配、基础排版/媒体、三种输入模式、完整 Showcase 的 Tabs/Modal/表单/画廊交互、i18n 与未知组件降级、独立 Tabs/Modal |
 | 根 `npm run typecheck` / Demo `npm run type-check` | ✅ 通过 |
 | H5 生产构建（Taro 3.6.37、Webpack 5.78.0） | ✅ 成功；仅有 Webpack 资源体积提示（Taro H5 运行时体积导致，2 个 warning、0 error） |
 | H5 真实浏览器验收 `npm run verify:h5` | ✅ **40 / 40 项通过**，控制台 0 error / 0 未捕获异常。覆盖：三套主题+Token 变量、三档圆角覆盖、Tabs 切换、Modal 打开/内部阻止冒泡/关闭、TextField、可搜索多选 ChoicePicker、**真实触摸拖拽 Slider**、CheckBox、`@checks` 错误提示/清除/解锁/禁用、action 出站上下文、mock Agent `updateDataModel` 回写、重置表单。证据：[`docs/evidence/h5-results.json`](docs/evidence/h5-results.json) |
+| H5 真实大模型生成 `node scripts/verify-h5-ai.mjs` | ✅ 通过：真实调用 `https://text.pollinations.ai/openai` / `openai-fast`，生成 9 个组件 / 1 条 `createSurface` 消息并渲染到 `ai` surface；证据：[`docs/evidence/llm-results.json`](docs/evidence/llm-results.json)；截图：`docs/assets/h5-ai-panel.png`、`h5-ai-generated.png` |
 | 微信小程序生产构建 `npm run build:weapp` | ✅ Webpack 编译成功，输出 `dist/weapp`（`app.json`、`base.wxml`、`pages/index/index.js`、`pages/index/index.wxss`、`static/`）。WXSS 中 341 处 `rpx` 单位、0 处未转换的设计 `px`；`.a2ui-*` 组件类名、`@keyframes a2ui-spin` 与页面 JS 中的 `-webkit-mask-image` 内联样式均保留。运行时内联变量实测由 Taro 解析为 px。证据：[`docs/evidence/weapp-build-summary.json`](docs/evidence/weapp-build-summary.json) |
 | **微信开发者工具真实运行时验收 `npm run verify:wechat`** | ✅ **40 / 40 项通过**，AppService 未捕获异常 0、console error 0。环境：微信开发者工具 `2.02.2612010 Stable` · 模拟器 iPhone 12/13 Pro（390×753）· 基础库 `3.18.2`。覆盖：初始渲染与 px 解析、三套主题与三档圆角（原生 `Element.tap()`）、Tabs、Markdown/图标/图片、TextField 输入、ChoicePicker 筛选与多选、Slider `change` 写回、CheckBox、Button action、Modal 打开与原生日期/时间 picker 组合写回、**真实窗口指针选择「深度体验」→ 点击确认 → Agent 回写 → 点击关闭**、表单校验/禁用→解锁/提交 action/回写/重置。证据：[`docs/evidence/wechat-results.json`](docs/evidence/wechat-results.json)；截图：`docs/assets/wechat-*.png` |
 | 微信真机（iOS/Android）、物理键盘与触摸手势、性能 | ⏳ 未执行；当前微信端验证范围为开发者工具模拟器真实运行时，详见下方限制 |
@@ -479,7 +506,7 @@ taro-app-a2ui/
 
 - **微信端已验证范围与未覆盖项**：已在微信开发者工具模拟器真实运行时验证的 40 项见上表及 [`wechat-results.json`](docs/evidence/wechat-results.json)。**尚未覆盖**：真实手机与不同基础库版本；物理键盘/中文输入法（微信端输入通过真实 `input` 事件 payload 驱动）；原生日期/时间选择器弹层内的滚轮手势（验证的是原生 `<picker mode="date/time">` 的 `change` 事件写回与显示）；Slider 的原生拖拽手势（微信端验证的是原生 `change` 事件的写回，H5 另有 CDP 真实触摸拖拽）；`longText` 多行 Textarea 与 `obscured` 密码控件在微信中的外观和输入；Modal 滚动穿透/原生组件层叠；AudioPlayer/Video 真实媒体播放（需合法域名与权限）；性能与长时间稳定性。首次真机接入建议将以上项作为回归清单。
 - **微信端无障碍（ARIA）限制**：实测 Taro 3.6.37 生成的微信 WXML 没有保留组件上的 `role`、`aria-disabled`、`aria-checked`、`aria-pressed` 等属性（H5 端这些属性已由真实 DOM 验收覆盖）；微信端当前不能视为具备同等 ARIA 语义，后续需按 Taro/微信的 `aria-role`/`aria-label` 透传方式单独适配。
-- **媒体组件**：Demo 未放远程媒体源，Image 使用本地静态图（已实际加载）；Video/AudioPlayer 的空地址与错误降级、AudioPlayer 的上下文状态机由单测替身覆盖，**未在浏览器或真机播放真实媒体**。接入时需在宿主/平台配置合法域名与权限。
+- **媒体组件**：Demo 画廊现已展示本地静态 `Video`（MP4 + 海报，`preload="none"`）、`AudioPlayer`（MP3）与 `Divider`；海报与播放器 UI 已加载/显示，但**未在浏览器或真机验证实际媒体播放**。远程媒体接入时需在宿主/平台配置合法域名与权限。
 - **DateTimeInput**：日期/时间选择器绑定逻辑由 Vitest 模拟 `Picker` 事件验证；H5 原生弹层 UI 未纳入自动化脚本（显示与模型值正常）；微信模拟器已验证原生 date/time picker 的 `change` 事件写回组合日期时间并更新显示，但未手动操作弹层滚轮，建议真机人工回归一次。
 - **Modal**：为保证跨端与主题一致，沿用上游的 `View` fixed 覆盖层实现；微信模拟器已验证打开、真实指针选择/确认/关闭与 Agent 回写。在存在原生组件层叠（`video`、`map`、原生弹窗）的页面中，可能需改用 `RootPortal` 或根据宿主层级调整 `z-index`。未实现焦点陷阱/ESC 关闭/滚动锁定（上游同样未实现）。
 - **Icon**：CSS mask + data-URI SVG 在 H5 与微信模拟器均已验证（微信 WXML 保留 `-webkit-mask-image` 内联样式，截图中图标正常可见）；小程序真机低版本基础库仍需回归 mask 支持，不支持时回退为首字母占位。
