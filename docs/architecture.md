@@ -159,7 +159,7 @@ field.write(next, onChange)        // 协议模式写 session；非受控写内�
 
 1. **重复 React 实例 → `Cannot read properties of null (reading 'useState')`**
    - 现象：Demo 用 `file:../..` 依赖符号链接到根目录时，根目录 `node_modules/react` 与 Demo 自身的 React 是两份副本，Hooks dispatcher 为 null。
-   - 解决：Demo 改为安装 `examples/demo-app/vendor/keliyxyz-taro-app-a2ui-0.1.1.tgz`（npm 解包到 `node_modules/@keliyxyz/taro-app-a2ui`，其 `require('react')` 正常提升到 Demo 的 React）。
+   - 解决：Demo 改为安装 `examples/demo-app/vendor/keliyxyz-taro-app-a2ui-0.1.2.tgz`（npm 解包到 `node_modules/@keliyxyz/taro-app-a2ui`，其 `require('react')` 正常提升到 Demo 的 React）。
    - 另一个坑：同版本号重打 tarball 后，npm 仍按旧 lockfile 的 `integrity` 从缓存取旧包；`scripts/sync-demo-package.mjs` 在安装前删除 Demo 的 lockfile 与旧 `node_modules/@keliyxyz/taro-app-a2ui` 解决。
 
 2. **CJS 产物 + `@tarojs/components` ESM tree-shaking → `React error #130`（`element type is undefined`）**

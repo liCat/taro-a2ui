@@ -1,6 +1,6 @@
 {
   "name": "@keliyxyz/taro-app-a2ui",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "A themeable A2UI v1.0 renderer and component library for Taro 3 (React, H5 & WeChat mini programs).",
   "keywords": [
     "a2ui",

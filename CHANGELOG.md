@@ -1,6 +1,28 @@
 # Changelog
 
-本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 的结构，版本号采用 SemVer。当前最新版本为 `0.1.1`。
+本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 的结构，版本号采用 SemVer。当前最新版本为 `0.1.2`。
+
+## [0.1.2] - 2026-12-23
+
+### 新增
+
+- Demo 静态消息展示全部 18 个 Basic Catalog 组件：新增本地 `Video`（MP4 + 海报，`preload="none"`）、`AudioPlayer`（MP3）与 `Divider` 的「媒体与分隔」卡片，以及「全部 18 个 Basic Catalog 组件」清单卡。
+- 新增真实大模型 A2UI 实时生成面板与 `examples/demo-app/src/demo/llm-agent.mjs`：调用 OpenAI 兼容 `/chat/completions`，归一化模型输出为 A2UI `createSurface` 消息并渲染到 `ai` surface；默认公共端点 `https://text.pollinations.ai/openai` / `openai-fast`，可用 `window.__A2UI_LLM_CONFIG__` 覆盖端点/模型/Key。
+- 新增 `tests/demo-llm.test.mjs`、`scripts/verify-h5-ai.mjs`、真实大模型 H5 截图与 `docs/evidence/llm-results.json`；README、`docs/architecture.md`、Demo README 与截图资源更新。
+
+### 变更
+
+- `A2uiVideo` 增加 `preload="none"`，避免首屏或隐藏面板自动请求视频内容。
+- H5 验证脚本 `typeInto` 清空输入改为原生 setter + input 事件，兼容 macOS/Linux 无头浏览器；新增媒体/全组件截图。
+- Demo 依赖的 vendored tarball 更新为 `keliyxyz-taro-app-a2ui-0.1.2.tgz`。
+
+### 验证
+
+- `node --test tests/*.test.mjs`：38/38 通过。
+- `vitest run`：23/23 通过。
+- H5 真实浏览器验收 `npm run verify:h5`：40/40 项通过，并重新生成 H5 截图。
+- 真实大模型 H5 实时调用通过：`openai-fast`（实际模型 `accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b`）生成 9 个组件 / 1 条 `createSurface` 消息；证据 `docs/evidence/llm-results.json`。
+- 根与 Demo `typecheck` 通过，Taro H5 与 weapp 构建通过。
 
 ## [0.1.1] - 2026-12-23
 
