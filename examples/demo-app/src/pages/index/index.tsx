@@ -7,8 +7,8 @@ import {
   createTheme,
   themeToCssVars,
   themeToStyleString
-} from 'taro-app-a2ui'
-import type { A2uiSession } from 'taro-app-a2ui'
+} from '@licat/taro-app-a2ui'
+import type { A2uiSession } from '@licat/taro-app-a2ui'
 import { createShowcaseMessages } from '../../demo/demo-data.mjs'
 import { attachDemoAgent } from '../../demo/mock-agent.mjs'
 import './index.css'
@@ -198,7 +198,7 @@ export default function IndexPage() {
 
         <View className='demo-footer'>
           <View className='demo-footer-line' />
-          <Text className='demo-footer-text'>taro-app-a2ui · A2UI v1.0 · Taro 3 React · 由消息实时驱动</Text>
+          <Text className='demo-footer-text'>@licat/taro-app-a2ui · A2UI v1.0 · Taro 3 React · 由消息实时驱动</Text>
         </View>
       </View>
     </View>

@@ -1,11 +1,11 @@
-# taro-app-a2ui
+# @licat/taro-app-a2ui
 
 为 **Taro 3（React）** 打造的 A2UI v1.0 渲染器与组件库，由 [`@licat/uni-app-a2ui`](https://github.com/liCat/uni-app-a2ui) `0.1.1` 移植而来。它用声明式 A2UI 消息驱动 H5 与微信小程序中的原生界面，内置「云境蓝 / 松石青 / 曜石黑」三套主题 Token，并保留上游的协议内核、18 个 Basic Catalog 组件、i18n、官方 Schema 校验与离线模拟 Agent。
 
-- 当前版本：`0.1.0`（首个 Taro 3 移植版本，尚未发布到 npm；可用 `npm pack` 产物安装）
+- 当前版本：`0.1.0`（首个 Taro 3 移植版本；npm 包名 `@licat/taro-app-a2ui`，发布待维护者完成 2FA 后生效）
 - 协议目标：A2UI v1.0（Basic Catalog 18 个组件 / 14 个目录函数 + `@index`）
 - 运行时：Taro 3.6.37 · React 18 · Webpack 5（H5 真实浏览器与**微信开发者工具模拟器真实运行时**均已验收）
-- 包名：`taro-app-a2ui`，源码与产物同时提供 **ESM + CommonJS + TypeScript 类型**
+- 包名：`@licat/taro-app-a2ui`，源码与产物同时提供 **ESM + CommonJS + TypeScript 类型**
 
 ## 界面预览
 
@@ -39,7 +39,7 @@
 
 这不是对 Vue 组件的机械包装，而是按 Taro 3 的 React 运行时重写的绑定层：
 
-| 能力 | uni-app-a2ui（参考实现） | taro-app-a2ui（本项目） |
+| 能力 | uni-app-a2ui（参考实现） | @licat/taro-app-a2ui（本项目） |
 | --- | --- | --- |
 | 宿主框架 | uni-app · Vue 3 SFC | Taro 3 · React 函数组件 + Hooks |
 | 主题 / 文案注入 | `provide` / `inject` | `A2uiThemeContext` / `A2uiMessagesContext`（`useA2uiTheme` / `useA2uiMessages`） |
@@ -79,22 +79,31 @@
 
 ## 安装与接入
 
-### 从本仓库产物安装
+### 从 npm 安装（发布完成后）
 
-当前包未发布到公共 npm 注册表。先构建并打包：
+```bash
+npm install @licat/taro-app-a2ui
+```
+
+> 当前 `0.1.0` 已配置为 `public` 并尝试发布到 npm 公共注册表，但注册表要求维护者完成两步验证（2FA），尚未在 npmjs 上架；上架前请使用下方离线 tarball 或源码构建方式。
+
+前提是你的宿主项目已经是 Taro 3（React）工程，并满足下方对等依赖。发布完成后安装即可直接从包入口导入。
+
+### 从本仓库源码或 tarball 安装（离线 / 二次开发）
+
+先构建并打包：
 
 ```bash
 cd taro-app-a2ui
 npm install
 npm run build
-npm pack                         # 生成 taro-app-a2ui-0.1.0.tgz
+npm pack                         # 生成 licat-taro-app-a2ui-0.1.0.tgz
 ```
 
-在 Taro 3 React 宿主项目中安装该 tarball（或同版本的已发布包）：
+在 Taro 3 React 宿主项目中离线安装该 tarball：
 
 ```bash
-npm install /absolute/path/to/taro-app-a2ui-0.1.0.tgz
-# 或：npm install taro-app-a2ui   （待发布后）
+npm install /absolute/path/to/licat-taro-app-a2ui-0.1.0.tgz
 ```
 
 宿主对等依赖：
@@ -114,15 +123,15 @@ import {
   A2uiSurface,
   createA2uiSession,
   createTheme
-} from 'taro-app-a2ui'
+} from '@licat/taro-app-a2ui'
 ```
 
 包的 `import` 入口（`dist/esm/index.js`）会自动引入 `dist/styles/index.css`，Taro H5 与 `weapp` 构建已验证无需额外配置。若宿主构建器未处理依赖内样式导入，可显式补充：
 
 ```ts
-import 'taro-app-a2ui/styles.css'
+import '@licat/taro-app-a2ui/styles.css'
 // 可选：静态三套预设 CSS 变量（也可只用 theme prop 运行时注入）
-import 'taro-app-a2ui/theme.css'
+import '@licat/taro-app-a2ui/theme.css'
 ```
 
 无需 easycom、babel 插件或额外 `usingComponents` 配置；样式类名统一为 `.a2ui-*`，不会污染宿主页面。
@@ -132,7 +141,7 @@ import 'taro-app-a2ui/theme.css'
 ```tsx
 import React, { useEffect, useMemo } from 'react'
 import { View } from '@tarojs/components'
-import { A2uiSurface, createA2uiSession, createTheme } from 'taro-app-a2ui'
+import { A2uiSurface, createA2uiSession, createTheme } from '@licat/taro-app-a2ui'
 
 export default function ShowcasePage() {
   const session = useMemo(() => {
@@ -241,7 +250,7 @@ export default function ShowcasePage() {
 ```tsx
 import { useState } from 'react'
 import { View } from '@tarojs/components'
-import { A2uiButton, A2uiChoicePicker, A2uiTextField, A2uiModal } from 'taro-app-a2ui'
+import { A2uiButton, A2uiChoicePicker, A2uiTextField, A2uiModal } from '@licat/taro-app-a2ui'
 
 export function StandaloneForm() {
   const [name, setName] = useState('')
@@ -317,7 +326,7 @@ export function StandaloneForm() {
 ```tsx
 import { useMemo } from 'react'
 import { View } from '@tarojs/components'
-import { A2uiSurface, createTheme, themeToStyleString } from 'taro-app-a2ui'
+import { A2uiSurface, createTheme, themeToStyleString } from '@licat/taro-app-a2ui'
 
 const brandTheme = createTheme({
   color: {
@@ -412,8 +421,8 @@ npm run demo:build:weapp                         # 输出 examples/demo-app/dist
 npm run verify:wechat                            # 40 项；按脚本提示用真实窗口指针完成 Modal 内 3 次点击
 ```
 
-- Demo 依赖指向 [`examples/demo-app/vendor/taro-app-a2ui-0.1.0.tgz`](examples/demo-app/vendor/taro-app-a2ui-0.1.0.tgz)，而不是 `file:../..` 符号链接：符号链接会让 Taro 组件库解析到根目录的 React/Taro 副本，与 Demo 自身的 React 形成重复实例（`Cannot read properties of null (reading 'useState')`）。使用 tarball 安装同时更接近真实发布场景。
-- `scripts/sync-demo-package.mjs` 会在重新 pack 后清除 Demo 的 lockfile 与旧 `node_modules/taro-app-a2ui`，避免 npm 按旧 integrity 缓存复用同版本 tarball。
+- Demo 依赖指向 [`examples/demo-app/vendor/licat-taro-app-a2ui-0.1.0.tgz`](examples/demo-app/vendor/licat-taro-app-a2ui-0.1.0.tgz)，而不是 `file:../..` 符号链接：符号链接会让 Taro 组件库解析到根目录的 React/Taro 副本，与 Demo 自身的 React 形成重复实例（`Cannot read properties of null (reading 'useState')`）。使用 tarball 安装同时更接近真实发布场景。
+- `scripts/sync-demo-package.mjs` 会在重新 pack 后清除 Demo 的 lockfile 与旧 `node_modules/@licat/taro-app-a2ui`，避免 npm 按旧 integrity 缓存复用同版本 tarball。
 - H5 验收脚本需要本机 Chrome，可用 `CHROME_PATH` 指定；默认输出截图到 `docs/assets/`、结果到 `docs/evidence/h5-results.json`。脚本只读取 Demo 在 H5 暴露的 `window.__A2UI_DEMO__.session` 来核对数据模型；组件库本身不依赖该调试句柄。
 - 微信小程序验收脚本依赖 `miniprogram-automator` + 本机微信开发者工具（自动端口默认 `9421`）。其驱动方式：主题/圆角/Tab 用 `Element.tap()` 原生点击；Taro `<comp>` 边界内控件读取真实 `outerWxml` 的 `data-sid` 后调用页面原生 `eh` 分发 tap/input/change（与原生事件 detail 同形态）；Modal 内选择/确认/关闭会暂停等待**真实窗口指针点击**（CUA，脚本会打印操作提示，默认等待 180 秒；无人值守可设 `WECHAT_NONINTERACTIVE=1` 只验证打开与内容再点遮罩关闭）。结果写入 `docs/evidence/wechat-results.json`，截图写入 `docs/assets/wechat-*.png`。微信端调试句柄挂载于 `globalThis.__A2UI_DEMO__.session`。
 
@@ -464,7 +473,7 @@ taro-app-a2ui/
 | **微信开发者工具真实运行时验收 `npm run verify:wechat`** | ✅ **40 / 40 项通过**，AppService 未捕获异常 0、console error 0。环境：微信开发者工具 `2.02.2612010 Stable` · 模拟器 iPhone 12/13 Pro（390×753）· 基础库 `3.18.2`。覆盖：初始渲染与 px 解析、三套主题与三档圆角（原生 `Element.tap()`）、Tabs、Markdown/图标/图片、TextField 输入、ChoicePicker 筛选与多选、Slider `change` 写回、CheckBox、Button action、Modal 打开与原生日期/时间 picker 组合写回、**真实窗口指针选择「深度体验」→ 点击确认 → Agent 回写 → 点击关闭**、表单校验/禁用→解锁/提交 action/回写/重置。证据：[`docs/evidence/wechat-results.json`](docs/evidence/wechat-results.json)；截图：`docs/assets/wechat-*.png` |
 | 微信真机（iOS/Android）、物理键盘与触摸手势、性能 | ⏳ 未执行；当前微信端验证范围为开发者工具模拟器真实运行时，详见下方限制 |
 | 其它 Taro 目标（支付宝/京东/QQ/抖音小程序、React Native、鸿蒙） | ⏳ 未构建未验证（Demo 仅配置 h5 与 weapp 平台插件；组件基于 Taro 通用 API，但需逐端补齐实测） |
-| 发布到 npm | ⏳ 未执行；仓库内已生成可安装 tarball（`taro-app-a2ui-0.1.0.tgz`），发布前请确认 `@scope`/仓库信息与 `prepublishOnly` 检查 |
+| 发布到 npm | ⏳ 发布准备就绪：包名 **`@licat/taro-app-a2ui@0.1.0`**，`publishConfig` 为 public + `https://registry.npmjs.org/`；首次 `npm publish` 被注册表要求 2FA，等待维护者在本机终端输入验证码后完成上架 |
 
 **已知限制与接入注意事项**
 

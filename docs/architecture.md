@@ -1,6 +1,6 @@
 # 架构与移植说明
 
-本文记录 `taro-app-a2ui` 的模块边界、数据流、Taro 3 适配决策，以及移植过程中实际踩到并已修复的问题，便于后续维护和二次开发。
+本文记录 `@licat/taro-app-a2ui` 的模块边界、数据流、Taro 3 适配决策，以及移植过程中实际踩到并已修复的问题，便于后续维护和二次开发。
 
 ## 1. 总览
 
@@ -41,7 +41,7 @@ Taro 3 H5（Web Components） / 微信小程序（原生组件 + base.wxml 运�
 `src/core/*.js` 来自上游 `@licat/uni-app-a2ui 0.1.1` 的 `lib/`，与框架无关，本移植只做了三类改动：
 
 1. `theme.js`、`markdown.js` 中的设计单位 `rpx` → `px`（交给 Taro 运行时转换）；
-2. `i18n.js` 中内置“未知组件”文案的包名改为 `taro-app-a2ui`；注释更新；
+2. `i18n.js` 中内置“未知组件”文案的包名改为 `@licat/taro-app-a2ui`；注释更新；
 3. 文件头补充移植与许可说明（MIT 原声明保留在 LICENSE / NOTICE）。
 
 `session.js` 的核心状态是一个外部 store：
@@ -159,8 +159,8 @@ field.write(next, onChange)        // 协议模式写 session；非受控写内�
 
 1. **重复 React 实例 → `Cannot read properties of null (reading 'useState')`**
    - 现象：Demo 用 `file:../..` 依赖符号链接到根目录时，根目录 `node_modules/react` 与 Demo 自身的 React 是两份副本，Hooks dispatcher 为 null。
-   - 解决：Demo 改为安装 `examples/demo-app/vendor/taro-app-a2ui-0.1.0.tgz`（npm 解包到 `node_modules/taro-app-a2ui`，其 `require('react')` 正常提升到 Demo 的 React）。
-   - 另一个坑：同版本号重打 tarball 后，npm 仍按旧 lockfile 的 `integrity` 从缓存取旧包；`scripts/sync-demo-package.mjs` 在安装前删除 Demo 的 lockfile 与旧 `node_modules/taro-app-a2ui` 解决。
+   - 解决：Demo 改为安装 `examples/demo-app/vendor/licat-taro-app-a2ui-0.1.0.tgz`（npm 解包到 `node_modules/@licat/taro-app-a2ui`，其 `require('react')` 正常提升到 Demo 的 React）。
+   - 另一个坑：同版本号重打 tarball 后，npm 仍按旧 lockfile 的 `integrity` 从缓存取旧包；`scripts/sync-demo-package.mjs` 在安装前删除 Demo 的 lockfile 与旧 `node_modules/@licat/taro-app-a2ui` 解决。
 
 2. **CJS 产物 + `@tarojs/components` ESM tree-shaking → `React error #130`（`element type is undefined`）**
    - 现象：H5 产物中 Taro 的 `@tarojs/components` 仅保留了页面直接静态导入的 `Image/ScrollView/Tabbar/Text/View`，库内通过 CJS `require` 属性访问的 `Input/Textarea/Slider/Picker/Video` 被当作未使用导出裁剪，渲染时报 #130。

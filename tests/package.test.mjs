@@ -8,7 +8,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
 
 test('npm 发布清单与导出入口完整', () => {
-  assert.equal(pkg.name, 'taro-app-a2ui')
+  assert.equal(pkg.name, '@licat/taro-app-a2ui')
+  assert.equal(pkg.publishConfig.access, 'public')
+  assert.equal(pkg.publishConfig.registry, 'https://registry.npmjs.org/')
+  assert.equal(pkg.repository.url, 'git+https://github.com/liCat/taro-a2ui.git')
   assert.equal(pkg.main, 'dist/index.js')
   assert.equal(pkg.module, 'dist/esm/index.js')
   assert.equal(pkg.types, 'dist/index.d.ts')

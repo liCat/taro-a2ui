@@ -18,11 +18,13 @@ function run(args, cwd) {
 fs.mkdirSync(path.join(demo, 'vendor'), { recursive: true })
 run(['run', 'pack:demo'], root)
 
-const installed = path.join(demo, 'node_modules', 'taro-app-a2ui')
-if (installed.startsWith(path.join(demo, 'node_modules')) && fs.existsSync(installed)) {
-  fs.rmSync(installed, { recursive: true, force: true })
+for (const relative of ['node_modules/taro-app-a2ui', 'node_modules/@licat/taro-app-a2ui']) {
+  const installed = path.join(demo, relative)
+  if (installed.startsWith(path.join(demo, 'node_modules')) && fs.existsSync(installed)) {
+    fs.rmSync(installed, { recursive: true, force: true })
+  }
 }
 const lock = path.join(demo, 'package-lock.json')
 if (fs.existsSync(lock)) fs.rmSync(lock, { force: true })
 run(['install', '--no-audit', '--no-fund', '--legacy-peer-deps', '--loglevel=error'], demo)
-console.log('[taro-app-a2ui] demo package refreshed from freshly packed tarball')
+console.log('[@licat/taro-app-a2ui] demo package refreshed from freshly packed tarball')

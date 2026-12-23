@@ -1,8 +1,8 @@
 /* 小程序宿主请用 .a2ui-theme-* 类名覆盖默认 Token；:root 仅在 H5 生效。 */
 /*
- * taro-app-a2ui theme tokens (adapted from @licat/uni-app-a2ui)
+ * @licat/taro-app-a2ui theme tokens (adapted from @licat/uni-app-a2ui)
  * Generated from lib/theme.js. Override any --a2ui-* variable in your host app.
- * Usage: import "taro-app-a2ui/theme.css" and add class "a2ui-theme-jade" / "a2ui-theme-midnight" (aurora is the default), or pass theme={createTheme({...})} to <A2uiSurface>. In mini programs prefer the theme classes; values are 750-design px and are transformed by Taro.
+ * Usage: import "@licat/taro-app-a2ui/theme.css" and add class "a2ui-theme-jade" / "a2ui-theme-midnight" (aurora is the default), or pass theme={createTheme({...})} to <A2uiSurface>. In mini programs prefer the theme classes; values are 750-design px and are transformed by Taro.
  */
 
 /* 云境蓝 · 默认 */
